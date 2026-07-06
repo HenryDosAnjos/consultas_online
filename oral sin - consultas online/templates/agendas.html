@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oral Sim - Painel de Agendas</title>
+    
+    <style>
+        /* =========================================================================
+           1. CONFIGURAÇÕES GERAIS E LAYOUT
+           ========================================================================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f1f5f9;
+            color: #334155;
+            line-height: 1.5;
+            padding-bottom: 60px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* =========================================================================
+           2. CABEÇALHO / NAVBAR
+           ========================================================================= */
+        .navbar {
+            background-color: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            letter-spacing: 0.05em;
+            text-decoration: none;
+        }
+        .logo .azul { color: #0d6efd; }
+        .logo .ciano { color: #0dcaf0; }
+
+        .menu-nav {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .menu-nav a {
+            text-decoration: none;
+            color: #64748b;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .menu-nav a:hover, .menu-nav a.ativo { color: #0d6efd; }
+
+        /* =========================================================================
+           3. PAINEL DE AGENDAS (FLEXBOX E GRID CONTROLADOS POR CSS)
+           ========================================================================= */
+        .titulo-pagina {
+            font-size: 1.8rem;
+            color: #0f172a;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .subtitulo-pagina {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 40px;
+        }
+
+        .grid-painel {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        @media (min-width: 992px) {
+            .grid-painel {
+                grid-template-columns: 1.2fr 0.8fr; /* Dividido em bloco de profissionais e bloco de exames */
+            }
+        }
+
+        .bloco-conteudo {
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .bloco-conteudo h3 {
+            font-size: 1.2rem;
+            color: #0f172a;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 10px;
+        }
+
+        /* Estrutura de Listagem de Especialistas */
+        .lista-especialistas {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .input-seletor {
+            display: none !important; /* Esconde os botões de rádio nativos */
+        }
+
+        .card-especialista {
+            display: block;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 20px;
+            background-color: #f8fafc;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .card-especialista:hover {
+            border-color: #94a3b8;
+            background-color: #f1f5f9;
+        }
+
+        .topo-card-medico {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .foto-avatar {
+            width: 50px;
+            height: 50px;
+            background-color: #cbd5e1;
+            border-radius: 50%;
+        }
+
+        .info-medico h4 {
+            font-size: 1.1rem;
+            color: #0f172a;
+        }
+
+        .info-medico span {
+            font-size: 0.85rem;
+            color: #0d6efd;
+            font-weight: bold;
+        }
+
+        /* Grade Horários de cada médico */
+        .sub-agenda-horarios {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 10px;
+            border-top: 1px dashed #e2e8f0;
+            padding-top: 15px;
+        }
+
+        .label-hora {
+            display: block;
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 10px;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        /* INTERATIVIDADE CSS PURO: Destaque quando o médico/horário for selecionado */
+        #rad-med1:checked + .card-especialista,
+        #rad-med2:checked + .card-especialista,
+        #rad-med3:checked + .card-especialista {
+            border: 2px solid #0d6efd;
+            background-color: #ffffff;
+            box-shadow: 0 4px 12px rgba(13, 110, 253, 0.08);
+        }
+
+        #h1:checked + #lbl-h1, #h2:checked + #lbl-h2, #h3:checked + #lbl-h3,
+        #h4:checked + #lbl-h4, #h5:checked + #lbl-h5, #h6:checked + #lbl-h6,
+        #h7:checked + #lbl-h7, #h8:checked + #lbl-h8, #h9:checked + #lbl-h9 {
+            background-color: #0f172a;
+            color: #ffffff;
+            border-color: #0f172a;
+        }
+
+        /* =========================================================================
+           4. CAMPO DE INSERÇÃO DE DOCUMENTOS (ANEXOS)
+           ========================================================================= */
+        .area-upload-documentos {
+            border: 2px dashed #0d6efd;
+            background-color: #f8fafc;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            display: block;
+            transition: background-color 0.2s;
+        }
+
+        .area-upload-documentos:hover {
+            background-color: #eff6ff;
+        }
+
+        .icone-upload {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 10px;
+            color: #0d6efd;
+        }
+
+        .input-arquivo-local {
+            width: 100%;
+            margin-top: 15px;
+            font-size: 0.85rem;
+            color: #475569;
+        }
+
+        /* Botão Finalizador */
+        .btn-confirmar-agenda {
+            display: block;
+            width: 100%;
+            background-color: #0d6efd;
+            color: white;
+            text-decoration: none;
+            text-align: center;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1rem;
+            margin-top: 25px;
+            box-shadow: 0 4px 12px rgba(13, 110, 253, 0.2);
+            transition: background-color 0.2s;
+        }
+
+        .btn-confirmar-agenda:hover {
+            background-color: #0b5ed7;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CABEÇALHO DO SISTEMA -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="logo"><span class="azul">ORAL</span><span class="ciano">SIM</span></a>
+            <ul class="menu-nav">
+                <li><a href="#">Home</a></li>
+                <li><a href="#" class="ativo">Agendas</a></li>
+                <li><a href="#">Perfil</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- CONTAINER CENTRAL -->
+    <main class="container">
+        <h2 class="titulo-pagina">Agendas Disponíveis</h2>
+        <p class="subtitulo-pagina">Selecione o especialista clínico e o melhor horário para o seu atendimento remoto</p>
+
+        <div class="grid-painel">
+            
+            <!-- COLUNA DA ESQUERDA: LISTA DE DOUTORES E AGENDAS -->
+            <div class="lista-especialistas">
+                
+                <!-- PROFISSIONAL 1 -->
+                <div>
+                    <input type="radio" name="grupo_medicos" id="rad-med1" class="input-seletor" checked>
+                    <label for="rad-med1" class="card-especialista">
+                        <div class="topo-card-medico">
+                            <div class="foto-avatar"></div>
+                            <div class="info-medico">
+                                <h4>Dr. Ricardo Silva</h4>
+                                <span>Implantodontia & Reabilitação</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Grade de horários interna -->
+                        <div class="sub-agenda-horarios">
+                            <div>
+                                <input type="radio" name="grupo_horarios" id="h1" class="input-seletor">
+                                <label for="h1" class="label-hora" id="lbl-h1">09:00 AM</label>
+                            </div>
+                            <div>
+                                <input type="radio" name="grupo_horarios" id="h2" class="input-seletor" checked>
+                                <label for="h2" class="label-hora" id="lbl-h2">10:15 AM</label>
+                            </div>
+                            <div>
+                                <input type="radio" name="grupo_horarios" id="h3" class="input-seletor">
+                                <label for="h3" class="label-hora" id="lbl-h3">11:30 AM</label>
+                            </div>
+                        </div>
+                    </label>
+                </div>
+
+                <!-- PROFISSIONAL 2 -->
+                <div>
+                    <input type="radio" name="grupo_medicos" id="rad-med2" class="input-seletor">
+                    <label for="rad-med2" class="card-especialista">
+                        <div class="topo-card-medico">
+                            <div class="foto-avatar"></div>
+                            <div class="info-medico">
+                                <h4>Dra. Mariana Costa</h4>
+                                <span>Ortodontia & Estética Digital</span>
+                            </div>
+                        </div>
+                        
+                        <div class="sub-agenda-horarios">
+                            <div>
+                                <input type="radio" name="grupo_horarios" id="h4" class="input-seletor">
+                                <label for="h4" class="label-hora" id="lbl-h4">13:15 PM</label>
+                            </div>
+                            <div>
+                                <input type="radio" name="grupo_horarios" id="h5" class="input-seletor">
+                                <label for="h5" class="label-hora" id="lbl-h5">14:30 PM</label>
+                            </div>
+                            <div>
+                                <input type="radio" name="grupo_horarios" id="h6" class="input-seletor">
+                                <label for="h6" class="label-hora" id="lbl-h6">15:45 PM</label>
+                            </div>
+                        </div>
+                    </label>
+                </div>
+
+                <!-- PROFISSIONAL 3 -->
+                <div>
+                    <input type="radio" name="grupo_medicos" id="rad-med3" class="input-seletor">
+                    <label for="rad-med3" class="card-especialista">
+                        <div class="topo-card-medico">
+                            <div class="foto-avatar"></div>
+                            <div class="info-medico">
+                                <h4>Dr. Carlos Eduardo</h4>
+                                <span>Clínica Geral & Triagem</span>
+                            </div>
+                        </div>
+                        
+                        <div class="sub-agenda-horarios">
+                            <div>
+                                <input type="radio" name="grupo_horarios" id="h7" class="input-seletor">
+                                <label for="h7" class="label-hora" id="lbl-h7">08:30 AM</label>
+                            </div>
+                            <div>
+                                <input type="radio" name="grupo_horarios" id="h8" class="input-seletor">
+                                <label for="h8" class="label-hora" id="lbl-h8">11:00 AM</label>
+                            </div>
+                            <div>
+                                <input type="radio" name="grupo_horarios" id="h9" class="input-seletor">
+                                <label for="h9" class="label-hora" id="lbl-h9">16:15 PM</label>
+                            </div>
+                        </div>
+                    </label>
+                </div>
+
+            </div>
+
+            <!-- COLUNA DA DIREITA: CAMPO PARA INSERIR DOCUMENTOS / CONFIRMAÇÃO -->
+            <div class="bloco-conteudo" style="height: fit-content;">
+                <h3>Documentos Clínicos</h3>
+                <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 20px;">Insira exames de imagem anteriores, radiografias panorâmicas ou fotos da área afetada para auxiliar na pré-avaliação do especialista.</p>
+                
+                <!-- Área delimitada para arquivos -->
+                <label class="area-upload-documentos">
+                    <span class="icone-upload">☁</span>
+                    <strong style="font-size: 0.9rem; color: #0d6efd;">Selecionar arquivos de exame</strong>
+                    <span style="display: block; font-size: 0.75rem; color: #64748b; margin-top: 4px;">PDF, JPG ou PNG (Max 10MB)</span>
+                    
+                    <!-- Campo nativo de envio -->
+                    <input type="file" class="input-arquivo-local" multiple>
+                </label>
+
+                <!-- Botão de Ação -->
+                <a href="#" class="btn-confirmar-agenda">Confirmar e Prosseguir</a>
+            </div>
+
+        </div>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oral Sim - Teleconsultas Premium</title>
+    
+    <style>
+        /* =========================================================================
+           1. RESET DE SINTAXE E VARIÁVEIS ESTRUTURAIS
+           ========================================================================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f8fafc;
+            color: #334155;
+            line-height: 1.5;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .py-5 { padding-top: 50px; padding-bottom: 50px; }
+        .mb-3 { margin-bottom: 16px; }
+
+        /* =========================================================================
+           2. CABEÇALHO / NAVBAR COM SISTEMA DE NAVEGAÇÃO
+           ========================================================================= */
+        .navbar {
+            background-color: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            letter-spacing: 0.05em;
+            text-decoration: none;
+        }
+        .logo .azul { color: #0d6efd; }
+        .logo .ciano { color: #0dcaf0; }
+
+        .menu-nav {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .menu-nav a {
+            text-decoration: none;
+            color: #64748b;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .menu-nav a:hover { color: #0d6efd; }
+
+        .perfil-usuario {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-left: 1px solid #e2e8f0;
+            padding-left: 15px;
+        }
+
+        .avatar-circulo {
+            width: 40px;
+            height: 40px;
+            background-color: #0d6efd;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        /* =========================================================================
+           3. SEÇÃO HERO DE VENDAS (COM TEXTO GRADIENTE CORRIGIDO)
+           ========================================================================= */
+        .hero {
+            background-color: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .grid-hero {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            align-items: center;
+        }
+
+        .badge-alerta {
+            display: inline-block;
+            background-color: #e0f2fe;
+            color: #0369a1;
+            font-weight: bold;
+            font-size: 0.75rem;
+            padding: 6px 12px;
+            border-radius: 50px;
+            text-transform: uppercase;
+        }
+
+        .hero text h1 {
+            font-size: 2.3rem;
+            color: #0f172a;
+            line-height: 1.2;
+            margin: 15px 0;
+        }
+
+        /* Efeito Uau Corrigido de Texto Degradê */
+        .text-gradient {
+            display: inline-block;
+            background: linear-gradient(135deg, #0d6efd, #0dcaf0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-principal {
+            display: inline-block;
+            background-color: #0d6efd;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 16px 32px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(13, 110, 253, 0.2);
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .btn-principal:hover {
+            background-color: #0b5ed7;
+            transform: translateY(-2px);
+        }
+
+        .mockup-video {
+            height: 340px;
+            background: linear-gradient(135deg, #1e3a8a, #0d6efd);
+            border-radius: 16px;
+            position: relative;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-medico-chamada {
+            position: absolute;
+            bottom: 15px;
+            left: 15px;
+            right: 15px;
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 15px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* =========================================================================
+           4. PROPAGANDAS E BENEFÍCIOS
+           ========================================================================= */
+        .grid-banners {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .banner-oferta {
+            padding: 25px;
+            border-radius: 12px;
+            color: white;
+            background: #0f172a;
+        }
+
+        .banner-oferta.azul-claro {
+            background: #e0f2fe;
+            color: #0369a1;
+            border: 1px solid #bae6fd;
+        }
+
+        .grid-beneficios {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card-beneficio {
+            background-color: white;
+            border: 1px solid #e2e8f0;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        /* =========================================================================
+           5. QUEM SOMOS
+           ========================================================================= */
+        .sobre-nos {
+            background-color: #ffffff;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        /* =========================================================================
+           6. CENTRAL DE AGENDAMENTO (CSS INTERATIVO PURO COM RADIO BUTTONS)
+           ========================================================================= */
+        .grid-agenda-principal {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 992px) {
+            .grid-agenda-principal { grid-template-columns: 1fr; }
+        }
+
+        .bloco-branco-painel {
+            background-color: white;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 25px;
+        }
+
+        /* Esconde os inputs originais de rádio/checkbox da tela */
+        .input-oculto {
+            display: none !important;
+        }
+
+        .grid-medicos-interna {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        /* Rótulo que serve como o card clicável do médico */
+        .label-doutor {
+            display: block;
+            background-color: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .bola-foto-perfil {
+            width: 60px;
+            height: 60px;
+            background-color: #cbd5e1;
+            border-radius: 50%;
+            margin: 0 auto 10px auto;
+        }
+
+        /* Simulação do botão interno do card */
+        .status-btn {
+            display: block;
+            width: 100%;
+            padding: 8px;
+            border-radius: 6px;
+            font-weight: bold;
+            border: 1px solid #bfdbfe;
+            background-color: #eff6ff;
+            color: #0d6efd;
+            margin-top: 10px;
+        }
+
+        /* LÓGICA CSS: Quando o rádio do médico é checado, altera o estilo do card e do botão irmão */
+        #rad-ana:checked + #card-med-ana {
+            border: 2px solid #0d6efd;
+            background-color: #ffffff;
+        }
+        #rad-ana:checked + #card-med-ana .status-btn {
+            background-color: #0d6efd;
+            color: white;
+            border: none;
+        }
+
+        #rad-pedro:checked + #card-med-pedro {
+            border: 2px solid #0d6efd;
+            background-color: #ffffff;
+        }
+        #rad-pedro:checked + #card-med-pedro .status-btn {
+            background-color: #0d6efd;
+            color: white;
+            border: none;
+        }
+
+        /* Estrutura do Calendário NATIVO */
+        .bloco-duplo-data {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .box-calendario {
+            border: 1px solid #cbd5e1;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 0.8rem;
+        }
+
+        .dias-linha {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+            margin-top: 8px;
+        }
+
+        .dia-label {
+            padding: 5px;
+            cursor: pointer;
+            border-radius: 50%;
+            display: block;
+            text-align: center;
+        }
+
+        /* LÓGICA CSS: Interatividade do dia selecionado no calendário */
+        #rad-dia18:checked + #lbl-dia18 {
+            background-color: #0d6efd;
+            color: white;
+            font-weight: bold;
+        }
+        #rad-dia19:checked + #lbl-dia19 {
+            background-color: #0d6efd;
+            color: white;
+            font-weight: bold;
+        }
+
+        /* LÓGICA CSS: Seleção de blocos de horários na grade inferior */
+        .slots-inferiores {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .hora-label {
+            display: block;
+            background-color: white;
+            border: 1px solid #cbd5e1;
+            padding: 12px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        #rad-h9:checked + #lbl-h9,
+        #rad-h10:checked + #lbl-h10,
+        #rad-h13:checked + #lbl-h13 {
+            background-color: #0f172a;
+            color: white;
+            border-color: #0f172a;
+        }
+
+        /* MÓDULO DE DOCUMENTOS EM CSS PURO: Exibe a linha do arquivo anexado quando o input recebe um arquivo */
+        .caixa-dropzone-css {
+            border: 2px dashed #0d6efd;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            color: #0d6efd;
+            font-weight: bold;
+            cursor: pointer;
+            background-color: #ffffff;
+            display: block;
+        }
+
+        .input-file-nativo {
+            width: 100%;
+            margin-top: 10px;
+            font-size: 0.85rem;
+            color: #475569;
+        }
+
+        /* =========================================================================
+           7. RODAPÉ INSTITUCIONAL
+           ========================================================================= */
+        footer {
+            background-color: #0f172a;
+            color: #64748b;
+            padding: 40px 0;
+            text-align: center;
+            font-size: 0.8rem;
+            border-top: 1px solid #e2e8f0;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="logo"><span class="azul">ORAL</span><span class="ciano">SIM</span></a>
+            <ul class="menu-nav">
+                <li><a href="#home">Início</a></li>
+                <li><a href="#beneficios">Benefícios</a></li>
+                <li><a href="#sobre-nos">Quem Somos</a></li>
+                <li><a href="#agenda-secao">Agendas</a></li>
+            </ul>
+            <div class="perfil-usuario">
+                <div style="text-align: right; font-size: 0.8rem;">
+                    <span style="color: #64748b; display: block;">Paciente</span>
+                    <strong>Gabriel Lima</strong>
+                </div>
+                <a href="#perfil" class="avatar-circulo">G</a>
+            </div>
+        </div>
+    </nav>
+
+    <header id="home" class="hero py-5">
+        <div class="container grid-hero">
+            <div class="vendas-texto">
+                <span class="badge-alerta">Triagem Digital Imediata</span>
+                <h1 class="mb-3">Seu sorriso avaliado pelos melhores, <span class="text-gradient">sem sair de casa.</span></h1>
+                <p class="mb-4">Economize tempo e evite salas de espera. Conecte-se por videoconferência com especialistas da rede Oral Sim, envie seus exames pelo painel e saia com seu direcionamento clínico completo.</p>
+                <a href="#agenda-secao" class="btn-principal">Agendar Consulta por Vídeo</a>
+            </div>
+            <div class="mockup-video">
+                <div class="card-medico-chamada">
+                    <div>
+                        <span style="color: #22c55e; font-weight: bold; font-size: 0.75rem;">● AO VIVO</span>
+                        <strong style="display: block; color: #0f172a; font-size: 0.95rem;">Dr. Alexandre Lima</strong>
+                    </div>
+                    <div style="background-color: #0d6efd; color: white; padding: 8px; border-radius: 6px; font-weight: bold; font-size: 0.8rem;">CONECTADO</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="grid-banners">
+            <div class="banner-oferta">
+                <span style="background-color: #ef4444; font-size: 0.7rem; padding: 2px 6px; border-radius: 4px; font-weight: bold;">OFERTA</span>
+                <h3 style="margin: 10px 0 5px 0; font-size: 1.2rem;">Avaliação de Implantes Hoje</h3>
+                <p style="font-size: 0.85rem; color: #94a3b8;">Reserve sua vaga, faça a triagem e garanta prioridade no encaminhamento.</p>
+            </div>
+            <div class="banner-oferta azul-claro">
+                <span style="background-color: #0d6efd; color: white; font-size: 0.7rem; padding: 2px 6px; border-radius: 4px; font-weight: bold;">SISTEMA</span>
+                <h3 style="margin: 10px 0 5px 0; font-size: 1.2rem;">Laudos e Receitas em PDF</h3>
+                <p style="font-size: 0.85rem; color: #0369a1;">Toda documentação emitida possui assinatura e validade em território nacional.</p>
+            </div>
+        </div>
+    </div>
+
+    <section id="beneficios" class="py-5" style="border-top: 1px solid #e2e8f0;">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 30px; color: #0f172a;">Vantagens do Módulo Digital</h2>
+            <div class="grid-beneficios">
+                <div class="card-beneficio">
+                    <strong style="display:block; margin-bottom: 10px; color: #0d6efd; font-size: 1.2rem;">Criptografia Ativa</strong>
+                    <p style="font-size: 0.85rem; color: #64748b;">Conexões ponto a ponta seguras homologadas pelos conselhos de saúde.</p>
+                </div>
+                <div class="card-beneficio">
+                    <strong style="display:block; margin-bottom: 10px; color: #0d6efd; font-size: 1.2rem;">Análise Remota</strong>
+                    <p style="font-size: 0.85rem; color: #64748b;">O dentista avalia suas panorâmicas e imagens da arcada direto na sala virtual.</p>
+                </div>
+                <div class="card-beneficio">
+                    <strong style="display:block; margin-bottom: 10px; color: #0d6efd; font-size: 1.2rem;">Histórico Unificado</strong>
+                    <p style="font-size: 0.85rem; color: #64748b;">Suas consultas ficam gravadas na sua área logada de prontuários.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sobre-nos" class="py-5 sobre-nos">
+        <div class="container" style="max-width: 800px; text-align: center;">
+            <h2 class="mb-3" style="color: #0f172a;">Quem Somos</h2>
+            <p style="color: #475569; font-size: 1.05rem;">A Oral Sim Teleconsultas é o braço tecnológico da maior rede de clínicas odontológicas do país. Criamos esta plataforma para dar agilidade ao seu diagnóstico, permitindo o alinhamento de planos de tratamento, análise preventiva de exames e emissão de documentações válidas sem que você precise sair de casa.</p>
+        </div>
+    </section>
+
+    <section id="agenda-secao" class="py-5" style="border-top: 1px solid #e2e8f0;">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 30px; color: #0f172a;">Reserve Sua Teleconsulta</h2>
+            
+            <div class="grid-agenda-principal">
+                
+                <div class="bloco-branco-painel">
+                    <h3 style="font-size: 1.1rem; margin-bottom: 15px;">1. Select Your Specialist</h3>
+                    
+                    <div class="grid-medicos-interna">
+                        <div>
+                            <input type="radio" name="medico_grupo" id="rad-ana" class="input-oculto" checked>
+                            <label for="rad-ana" class="label-doutor" id="card-med-ana">
+                                <div class="bola-foto-perfil"></div>
+                                <strong>Dr. Ana Silva</strong>
+                                <p style="font-size: 0.8rem; color: #64748b; font-weight: bold; margin-top: 2px;">General Dentistry</p>
+                                <div class="status-btn">Select</div>
+                            </label>
+                        </div>
+
+                        <div>
+                            <input type="radio" name="medico_grupo" id="rad-pedro" class="input-oculto">
+                            <label for="rad-pedro" class="label-doutor" id="card-med-pedro">
+                                <div class="bola-foto-perfil"></div>
+                                <strong>Dr. Pedro Costa</strong>
+                                <p style="font-size: 0.8rem; color: #64748b; font-weight: bold; margin-top: 2px;">Orthodontics</p>
+                                <div class="status-btn">Select</div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 20px;">
+                    
+                    <div class="bloco-branco-painel">
+                        <h3 style="font-size: 1.1rem; margin-bottom: 15px;">2. Select a Day & Time</h3>
+                        <div class="bloco-duplo-data">
+                            
+                            <div class="box-calendario">
+                                <strong>August 2026</strong>
+                                <div class="dias-linha" style="font-weight: bold; color: #94a3b8;"><div class="col">S</div><div class="col">M</div><div class="col">T</div><div class="col">W</div><div class="col">T</div><div class="col">F</div><div class="col">S</div></div>
+                                <div class="dias-linha">
+                                    <div class="col">16</div>
+                                    <div class="col">17</div>
+                                    
+                                    <div class="col">
+                                        <input type="radio" name="dia_grupo" id="rad-dia18" class="input-oculto" checked>
+                                        <label for="rad-dia18" class="dia-label" id="lbl-dia18">18</label>
+                                    </div>
+                                    <div class="col">
+                                        <input type="radio" name="dia_grupo" id="rad-dia19" class="input-oculto">
+                                        <label for="rad-dia19" class="dia-label" id="lbl-dia19">19</label>
+                                    </div>
+                                    
+                                    <div class="col">20</div><div class="col">21</div><div class="col">22</div>
+                                </div>
+                            </div>
+                            
+                            <div class="box-calendario" style="background-color: #f8fafc; display: flex; flex-direction: column; justify-content: center; gap: 4px;">
+                                <span style="font-size: 0.65rem; font-weight: bold; color: #94a3b8;">Sugestões</span>
+                                <span style="background-color: #cbd5e1; padding: 2px; border-radius: 4px;">09:00 AM</span>
+                                <span style="background-color: #0d6efd; color: white; padding: 2px; border-radius: 4px; font-weight: bold;">10:15 AM</span>
+                            </div>
+                        </div>
+
+                        <div class="slots-inferiores">
+                            <div>
+                                <input type="radio" name="hora_grupo" id="rad-h9" class="input-oculto">
+                                <label for="rad-h9" class="hora-label" id="lbl-h9">09:00 AM</label>
+                            </div>
+                            <div>
+                                <input type="radio" name="hora_grupo" id="rad-h10" class="input-oculto" checked>
+                                <label for="rad-h10" class="hora-label" id="lbl-h10">10:15 AM</label>
+                            </div>
+                            <div>
+                                <input type="radio" name="hora_grupo" id="rad-h13" class="input-oculto">
+                                <label for="rad-h13" class="hora-label" id="lbl-h13">01:30 PM</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bloco-branco-painel">
+                        <h3 style="font-size: 1.1rem; margin-bottom: 15px;">3. Appointment Documents</h3>
+                        <label class="caixa-dropzone-css">
+                            <span>☁</span>
+                            <span style="display:block; margin-top:5px;">Clique abaixo para selecionar arquivos</span>
+                            <input type="file" class="input-file-nativo" multiple>
+                        </label>
+                    </div>
+
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="#home" class="btn-principal" style="width: 100%; max-width: 400px; text-shadow: none;">Proceed to Payment</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p><strong>Oral Sim Módulo de Teleconsultas &copy; 2026</strong></p>
+        <p style="color: #475569; font-size: 0.7rem; max-width: 700px; margin: 10px auto 0 auto; line-height: 1.4;">Aviso Legal: O atendimento digital realiza triagens em conformidade com as regras dos conselhos odontológicos. Emergências severas ou intervenções cirúrgicas demandam a ida imediata do paciente a uma das clínicas físicas.</p>
+    </footer>
+
+</body>
+</html>

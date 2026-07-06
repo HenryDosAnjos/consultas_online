@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oral Sim - Acesso ao Sistema</title>
+    
+    <style>
+        /* =========================================================================
+           1. ESTILOS GERAIS DE ESTRUTURA
+           ========================================================================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            color: #333;
+            min-height: 100/vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100vh;
+        }
+
+        /* Centraliza o card de login vertical e horizontalmente na tela */
+        .wrapper-autenticacao {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* Caixa delimitadora principal do formulário */
+        .card-autenticacao {
+            background-color: white;
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 440px;
+            padding: 35px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .header-card {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .header-card h2 {
+            color: #1e3a8a;
+            font-size: 1.6rem;
+            margin-bottom: 5px;
+        }
+
+        .header-card p {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        /* =========================================================================
+           2. CAMPOS DE ENTRADA (INPUTS) E BOTÕES
+           ========================================================================= */
+        .grupo-input {
+            margin-bottom: 18px;
+        }
+
+        .grupo-input label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: #475569;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+            letter-spacing: 0.05em;
+        }
+
+        .grupo-input input {
+            width: 100%;
+            background-color: #f8fafc;
+            border: 1px solid #cbd5e1;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            color: #334155;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        /* Destaca a borda do input quando o usuário clica nele */
+        .grupo-input input:focus {
+            border-color: #2563eb;
+            background-color: #ffffff;
+        }
+
+        /* Botão de envio principal */
+        .btn-enviar {
+            width: 100%;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            margin-top: 10px;
+        }
+
+        .btn-enviar:hover {
+            background-color: #1d4ed8;
+        }
+
+        /* Links de alternância na base do card */
+        .alternar-modo {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        .alternar-modo button {
+            background: none;
+            border: none;
+            color: #2563eb;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: underline;
+            font-size: 0.9rem;
+        }
+
+        /* Classe utilitária para esconder o formulário que não está ativo */
+        .escondido {
+            display: none !important;
+        }
+
+        /* Row simples para dividir campos lado a lado (ex: CPF e Telefone) */
+        .row-inputs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        /* =========================================================================
+           3. RODAPÉ
+           ========================================================================= */
+        footer {
+            background-color: #0f172a;
+            color: #64748b;
+            padding: 20px 0;
+            text-align: center;
+            font-size: 0.8rem;
+            border-top: 2px solid #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CONTAINER CENTRALIZADOR -->
+    <main class="wrapper-autenticacao">
+        <div class="card-autenticacao">
+            
+            <!-- FORMULÁRIO DE LOGIN -->
+            <div id="bloco-login">
+                <div class="header-card">
+                    <h2>Entrar na Plataforma</h2>
+                    <p>Acesse seu painel individual de teleconsultas</p>
+                </div>
+                
+                <form onsubmit="executarLogin(event)">
+                    <div class="grupo-input">
+                        <label for="login-email">E-mail</label>
+                        <input type="email" id="login-email" required placeholder="seuemail@exemplo.com">
+                    </div>
+                    
+                    <div class="grupo-input">
+                        <label for="login-senha">Senha</label>
+                        <input type="password" id="login-senha" required placeholder="Digite sua senha">
+                    </div>
+                    
+                    <button type="submit" class="btn-enviar">Acessar Painel</button>
+                </form>
+                
+                <div class="alternar-modo">
+                    Não tem uma conta? <button onclick="alternarFormularios()">Cadastre-se aqui</button>
+                </div>
+            </div>
+
+            <!-- FORMULÁRIO DE CADASTRO (Inicia escondido pela classe CSS) -->
+            <div id="bloco-cadastro" class="escondido">
+                <div class="header-card">
+                    <h2>Criar Nova Conta</h2>
+                    <p>Insira seus dados para agendamentos e prontuários</p>
+                </div>
+                
+                <form onsubmit="executarCadastro(event)">
+                    <div class="grupo-input">
+                        <label for="cad-nome">Nome Completo</label>
+                        <input type="text" id="cad-nome" required placeholder="Digite seu nome completo">
+                    </div>
+                    
+                    <div class="grupo-input">
+                        <label for="cad-email">E-mail</label>
+                        <input type="email" id="cad-email" required placeholder="seuemail@exemplo.com">
+                    </div>
+                    
+                    <!-- Divisão em Grid para CPF e Celular ficarem na mesma linha -->
+                    <div class="row-inputs">
+                        <div class="grupo-input">
+                            <label for="cad-cpf">CPF</label>
+                            <input type="text" id="cad-cpf" required placeholder="000.000.000-00">
+                        </div>
+                        <div class="grupo-input">
+                            <label for="cad-fone">WhatsApp</label>
+                            <input type="tel" id="cad-fone" required placeholder="(00) 90000-0000">
+                        </div>
+                    </div>
+                    
+                    <div class="grupo-input">
+                        <label for="cad-senha">Criar Senha</label>
+                        <input type="password" id="cad-senha" required placeholder="Mínimo 8 caracteres">
+                    </div>
+                    
+                    <button type="submit" class="btn-enviar">Concluir e Criar Conta</button>
+                </form>
+                
+                <div class="alternar-modo">
+                    Já possui cadastro? <button onclick="alternarFormularios()">Faça login aqui</button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- RODAPÉ DE SEGURANÇA -->
+    <footer>
+        <p>Ambiente Criptografado Oral Sim. Seus dados médicos e pessoais estão protegidos.</p>
+    </footer>
+
+    <!-- LÓGICA JAVASCRIPT NATIVA -->
+    <script>
+        // Função responsável por alternar a visibilidade das caixas utilizando manipulação de classes
+        function alternarFormularios() {
+            const blocoLogin = document.getElementById('bloco-login');
+            const blocoCadastro = document.getElementById('bloco-cadastro');
+            
+            // O comando toggle adiciona a classe se ela não existir, ou remove se ela já existir
+            blocoLogin.classList.toggle('escondido');
+            blocoCadastro.classList.toggle('escondido');
+        }
+
+        // Simulação do envio de dados do Login para o backend
+        function executarLogin(event) {
+            event.preventDefault(); // Impede a página de recarregar antes do script rodar
+            alert("Enviando dados ao servidor Python...\nValidando e-mail, senha e gerando Token JWT de acesso.");
+        }
+
+        // Simulação do envio de dados do Cadastro para o backend
+        function executarCadastro(event) {
+            event.preventDefault();
+            alert("Registrando novo usuário no banco PostgreSQL...\nGerando Hash seguro de senha e criando perfil individual.");
+        }
+    </script>
+</body>
+</html>
